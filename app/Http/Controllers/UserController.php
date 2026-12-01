@@ -318,20 +318,17 @@ if($applicationCount>0){
     if($application->save()){
 
      $employer=User::where('id',$employer_id)->first();
+        $user = Session::get('user');
      $mailData=[
         'employer'=>$employer,
-        'user'=>Session::get('user'),
+        'user'=>$user,
         'job'=>$job,
      ];
 $to=$employer->email;
-return $to;
+
    Mail::to($to)->send(new userNotification($mailData));
 
-         Session::put('job_notify', [
-            'title' => $user->id,
-            'name' => $user->name,
-            'email' => $user->email,
-        ]);
+        
             Session::flash('applicant', 'You have already applied for this job');
         return redirect('/job-detail/' . $id);
     }

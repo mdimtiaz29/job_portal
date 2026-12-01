@@ -22,7 +22,7 @@
                                 New Application Alert
                             </span>
                             <h1 style="margin: 0; font-size: 22px; font-weight: 700; color: #ffffff; line-height: 1.3;">
-                                {{ $mailData['job.title'] }}
+                                {{ data_get($mailData, 'job.title', 'Job Position') }}
                             </h1>
                         </td>
                     </tr>
@@ -31,10 +31,10 @@
                     <tr>
                         <td style="padding: 32px;">
                             <p style="margin: 0 0 16px; font-size: 16px; line-height: 1.5; color: #111827;">
-                                Hello <strong>{{ $mailData['employer.name'] }}</strong>,
+                                Hello <strong>{{ data_get($mailData, 'employer.name', 'Employer') }}</strong>,
                             </p>
                             <p style="margin: 0 0 24px; font-size: 15px; line-height: 1.6; color: #4b5563;">
-                                You have received a new application for the <strong>{{ $mailData['job.title'] }}</strong> position. Here is a summary of the candidate's contact details:
+                                You have received a new application for the <strong>{{ data_get($mailData, 'job.title', 'Job Position') }}</strong> position. Here is a summary of the candidate's contact details:
                             </p>
 
                             <!-- Applicant Details Card -->
@@ -51,7 +51,7 @@
                                                     Full Name
                                                 </td>
                                                 <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; font-weight: 600; color: #0f172a; text-align: right;">
-                                                    {{ $mailData['user.name'] }}
+                                                    {{ data_get($mailData, 'user.name', 'N/A') }}
                                                 </td>
                                             </tr>
                                             <tr>
@@ -59,9 +59,13 @@
                                                     Email Address
                                                 </td>
                                                 <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; font-weight: 600; color: #2563eb; text-align: right;">
-                                                    <a href="mailto:{{ $mailData['user.email'] }}" style="color: #2563eb; text-decoration: none;">
-                                                        {{ $mailData['user.email'] }}
-                                                    </a>
+                                                    @if ($applicantEmail = data_get($mailData, 'user.email'))
+                                                        <a href="mailto:{{ $applicantEmail }}" style="color: #2563eb; text-decoration: none;">
+                                                            {{ $applicantEmail }}
+                                                        </a>
+                                                    @else
+                                                        Not provided
+                                                    @endif
                                                 </td>
                                             </tr>
                                             <tr>
@@ -69,9 +73,13 @@
                                                     Mobile Number
                                                 </td>
                                                 <td style="padding: 8px 0 0; font-size: 14px; font-weight: 600; color: #0f172a; text-align: right;">
-                                                    <a href="tel:{{ $mailData['user.mobile'] ?? '' }}" style="color: #0f172a; text-decoration: none;">
-                                                        {{ $mailData['user.mobile'] ?? 'Not provided' }}
-                                                    </a>
+                                                    @if ($applicantMobile = data_get($mailData, 'user.mobile'))
+                                                        <a href="tel:{{ $applicantMobile }}" style="color: #0f172a; text-decoration: none;">
+                                                            {{ $applicantMobile }}
+                                                        </a>
+                                                    @else
+                                                        Not provided
+                                                    @endif
                                                 </td>
                                             </tr>
                                         </table>
@@ -83,9 +91,9 @@
                             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                                 <tr>
                                     <td align="center">
-                                        <a href="{{ $mailData['application.url'] ?? url('/') }}" style="display: inline-block; background-color: #2563eb; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; padding: 12px 28px; border-radius: 6px;">
-                                            Review Application
-                                        </a>
+                                        <a href="{{ url('/my-job/' . data_get($mailData, 'employer.id')) }}" style="display: inline-block; background-color: #2563eb; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; padding: 12px 28px; border-radius: 6px;">
+    Review Application
+</a>
                                     </td>
                                 </tr>
                             </table>

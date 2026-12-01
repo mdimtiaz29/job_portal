@@ -254,7 +254,7 @@
 </div>
 @else
     <!-- Login Button -->
-    <a href="user-login" class="px-5 py-2.5 text-sm font-semibold text-blue-600 border border-blue-600 rounded-xl hover:bg-blue-50 transition-colors shadow-sm">
+    <a href="user-login" class="px-5 py-2 text-sm font-semibold text-blue-600 border border-blue-600 rounded-xl hover:bg-blue-50 transition-colors shadow-sm">
         Login
     </a>
 @endif
